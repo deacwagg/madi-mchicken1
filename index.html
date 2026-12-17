@@ -254,7 +254,58 @@ h1 {
   color: var(--muted);
   margin-top: 7px;
 }
+.browser {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid #ffffff15;
+  border-radius: 12px;
+}
 
+.browser h2 {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+#browserForm {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#browserInput {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  background: var(--panel2);
+  color: white;
+  border: 1px solid #ffffff20;
+  border-radius: 8px;
+}
+
+#browserForm button {
+  background: var(--accent);
+  color: #090a0d;
+  border: none;
+  padding: 0 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#browserFrame {
+  background: white;
+}
+
+@media(max-width:600px) {
+  #browserForm {
+    flex-direction: column;
+  }
+
+  #browserForm button {
+    padding: 13px;
+  }
+}
 footer {
   text-align: center;
   padding: 35px;
@@ -496,7 +547,31 @@ searchForm.addEventListener("submit", async function(event) {
       "Search unavailable. Please try again later.";
   }
 });
-</script>
+document.getElementById("browserForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  let url = document
+    .getElementById("browserInput")
+    .value.trim();
+
+  if (!/^https?:\/\//i.test(url)) {
+    url = "https://" + url;
+  }
+
+  try {
+    const parsed = new URL(url);
+
+    if (!["https:", "http:"].includes(parsed.protocol)) {
+      throw new Error("Invalid URL");
+    }
+
+    document.getElementById("browserFrame").src = parsed.href;
+
+  } catch {
+    alert("Please enter a valid website address.");
+  }
+});</script>
 
 </body>
 </html>
