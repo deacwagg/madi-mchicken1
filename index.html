@@ -381,8 +381,11 @@ document.getElementById("searchForm")
     "noopener"
   );
 });
-</script>document.getElementById("searchForm")
-.addEventListener("submit", function(e) {
+</script>
+const API_URL = "https://madi-search-backend1.onrender.com";
+
+document.getElementById("searchForm")
+.addEventListener("submit", async function(e) {
   e.preventDefault();
 
   const query = document
@@ -391,9 +394,63 @@ document.getElementById("searchForm")
 
   if (!query) return;
 
-  window.location.href =
-    "https://search.brave.com/search?q=" +
-    encodeURIComponent(query);
+  const home = document.getElementById("homeScreen");
+  const browser = document.getElementById("browserScreen");
+  const results = document.getElementById("results");
+
+  home.style.display = "none";
+  browser.style.display = "block";
+
+  results.textContent = "Searching the web...";
+
+  document.getElementById("searchHeading")
+    .textContent = "Results for: " + query;
+
+  try {
+    const response = await fetch(
+      API_URL + "/search?q=" + encodeURIComponent(query)
+    );
+
+    if (!response.ok) {
+      throw new Error("Search request failed");
+    }
+
+    const data = await response.json();
+    results.replaceChildren();
+
+    if (!data.results || data.results.length === 0) {
+      results.textContent = "No results found.";
+      return;
+    }
+
+    data.results.forEach(item => {
+      const card = document.createElement("div");
+      card.style.padding = "16px 0";
+      card.style.borderBottom = "1px solid #ffffff20";
+
+      const title = document.createElement("a");
+      title.textContent = item.title;
+      title.href = item.url;
+      title.target = "_blank";
+      title.rel = "noopener noreferrer";
+      title.style.color = "#a3a3ff";
+      title.style.fontSize = "18px";
+
+      const description = document.createElement("p");
+      description.textContent = item.description || "";
+      description.style.color = "#9295a3";
+      description.style.marginTop = "8px";
+
+      card.append(title, description);
+      results.appendChild(card);
+    });
+
+  } catch (error) {
+    results.textContent =
+      "Search unavailable. Check your backend and try again.";
+  }
+});
+
 });
 
 </body>
