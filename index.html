@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,8 +30,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Animated background */
-
 .background {
   position: fixed;
   inset: 0;
@@ -46,10 +45,8 @@ body {
   to { opacity: 1; }
 }
 
-/* Navigation */
-
 nav {
-  height: 75px;
+  min-height: 75px;
   padding: 0 7%;
   display: flex;
   align-items: center;
@@ -59,6 +56,7 @@ nav {
   backdrop-filter: blur(15px);
   position: sticky;
   top: 0;
+  z-index: 10;
 }
 
 .logo {
@@ -81,8 +79,6 @@ nav a {
 nav a:hover {
   color: white;
 }
-
-/* Main */
 
 .container {
   max-width: 1100px;
@@ -112,8 +108,6 @@ h1 {
   color: var(--muted);
   font-size: 14px;
 }
-
-/* Search */
 
 .search {
   max-width: 650px;
@@ -152,7 +146,54 @@ h1 {
   font-weight: bold;
 }
 
-/* Sections */
+.search button:hover {
+  opacity: .85;
+}
+
+#searchResults {
+  max-width: 650px;
+  margin: 25px auto;
+  text-align: left;
+  display: none;
+  background: var(--panel);
+  border: 1px solid #ffffff15;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+#searchHeading {
+  font-size: 17px;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+
+.result-card {
+  padding: 18px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.result-card:last-child {
+  border-bottom: none;
+}
+
+.result-card a {
+  color: var(--accent);
+  font-size: 17px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.result-card a:hover {
+  text-decoration: underline;
+}
+
+.result-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
 
 .section {
   margin-top: 55px;
@@ -226,15 +267,22 @@ footer {
   nav {
     padding: 0 18px;
   }
+
   nav a {
     margin-left: 10px;
     font-size: 11px;
   }
+
   .container {
     padding-top: 55px;
   }
+
   .grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search button {
+    padding: 0 13px;
   }
 }
 </style>
@@ -246,6 +294,7 @@ footer {
 
 <nav>
   <div class="logo">MADI <span>MCHICKEN</span></div>
+
   <div>
     <a href="#home">Home</a>
     <a href="#games">Games</a>
@@ -256,6 +305,7 @@ footer {
 <div class="container" id="home">
 
   <div class="hero">
+
     <div class="tag">WELCOME TO YOUR DASHBOARD</div>
 
     <h1>MADI MCHICKEN</h1>
@@ -267,101 +317,91 @@ footer {
     <form class="search" id="searchForm">
       <input
         id="searchInput"
+        type="search"
         placeholder="Search the web..."
         autocomplete="off"
         required
       >
+
       <button type="submit">SEARCH</button>
-    </form><div id="searchResults" style="
-  max-width:650px;
-  margin:25px auto;
-  text-align:left;
-  display:none;
-">
-  <h2 id="searchHeading" style="margin-bottom:20px;"></h2>
-  <div id="results"></div>
-</div>
+    </form>
+
+    <div id="searchResults" aria-live="polite">
+      <h2 id="searchHeading"></h2>
+      <div id="results"></div>
+    </div>
+
   </div>
 
   <section class="section" id="games">
+
     <div class="section-title">
       <h2>🎮 Games</h2>
       <span>GAME COLLECTION</span>
     </div>
 
     <div class="grid">
-      <a class="card"
-         href="https://www.chess.com/play"
-         target="_blank" rel="noopener">
+
+      <a class="card" href="https://www.chess.com/play" target="_blank" rel="noopener noreferrer">
         <div class="icon">♟️</div>
         <h3>Chess</h3>
         <p>Play chess online</p>
       </a>
 
-      <a class="card"
-         href="https://2048game.com/"
-         target="_blank" rel="noopener">
+      <a class="card" href="https://2048game.com/" target="_blank" rel="noopener noreferrer">
         <div class="icon">🔢</div>
         <h3>2048</h3>
         <p>Number puzzle</p>
       </a>
 
-      <a class="card"
-         href="https://playsnake.org/"
-         target="_blank" rel="noopener">
+      <a class="card" href="https://playsnake.org/" target="_blank" rel="noopener noreferrer">
         <div class="icon">🐍</div>
         <h3>Snake</h3>
         <p>Classic arcade</p>
       </a>
 
-      <a class="card"
-         href="https://www.coolmathgames.com/"
-         target="_blank" rel="noopener">
+      <a class="card" href="https://www.coolmathgames.com/" target="_blank" rel="noopener noreferrer">
         <div class="icon">🕹️</div>
         <h3>Coolmath</h3>
         <p>Game collection</p>
       </a>
+
     </div>
   </section>
 
   <section class="section" id="apps">
+
     <div class="section-title">
       <h2>🌐 Apps</h2>
       <span>QUICK ACCESS</span>
     </div>
 
     <div class="grid">
-      <a class="card"
-         href="https://www.google.com/"
-         target="_blank" rel="noopener">
+
+      <a class="card" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">
         <div class="icon">🔍</div>
         <h3>Google</h3>
         <p>Search engine</p>
       </a>
 
-      <a class="card"
-         href="https://www.youtube.com/"
-         target="_blank" rel="noopener">
+      <a class="card" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
         <div class="icon">▶️</div>
         <h3>YouTube</h3>
         <p>Watch videos</p>
       </a>
 
-      <a class="card"
-         href="https://www.wikipedia.org/"
-         target="_blank" rel="noopener">
+      <a class="card" href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer">
         <div class="icon">📚</div>
         <h3>Wikipedia</h3>
         <p>Explore knowledge</p>
       </a>
 
-      <a class="card"
-         href="https://scratch.mit.edu/"
-         target="_blank" rel="noopener">
+      <a class="card" href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer">
         <div class="icon">💻</div>
         <h3>Scratch</h3>
         <p>Create projects</p>
       </a>
+
     </div>
   </section>
 
@@ -372,3 +412,72 @@ footer {
 </footer>
 
 <script>
+const API_URL = "https://madi-search-backend1.onrender.com";
+
+const searchForm = document.getElementById("searchForm");
+const searchInput = document.getElementById("searchInput");
+const searchPanel = document.getElementById("searchResults");
+const searchHeading = document.getElementById("searchHeading");
+const resultsContainer = document.getElementById("results");
+
+searchForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const query = searchInput.value.trim();
+
+  if (!query) return;
+
+  searchPanel.style.display = "block";
+  searchHeading.textContent = "Results for: " + query;
+  resultsContainer.textContent = "Searching...";
+
+  try {
+    const response = await fetch(
+      API_URL + "/search?q=" + encodeURIComponent(query)
+    );
+
+    if (!response.ok) {
+      throw new Error("Search request failed");
+    }
+
+    const data = await response.json();
+
+    resultsContainer.replaceChildren();
+
+    if (!data.results || data.results.length === 0) {
+      resultsContainer.textContent = "No results found.";
+      return;
+    }
+
+    data.results.forEach(item => {
+
+      const card = document.createElement("div");
+      card.className = "result-card";
+
+      const link = document.createElement("a");
+
+      link.textContent = item.title || "Untitled result";
+      link.href = item.url;
+      link.target = "_self";
+
+      const description = document.createElement("p");
+      description.textContent = item.description || "";
+
+      card.appendChild(link);
+      card.appendChild(description);
+
+      resultsContainer.appendChild(card);
+
+    });
+
+  } catch (error) {
+    console.error(error);
+
+    resultsContainer.textContent =
+      "Search unavailable. Please try again later.";
+  }
+});
+</script>
+
+</body>
+</html>
