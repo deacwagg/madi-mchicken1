@@ -272,7 +272,15 @@ footer {
         required
       >
       <button type="submit">SEARCH</button>
-    </form>
+    </form><div id="searchResults" style="
+  max-width:650px;
+  margin:25px auto;
+  text-align:left;
+  display:none;
+">
+  <h2 id="searchHeading" style="margin-bottom:20px;"></h2>
+  <div id="results"></div>
+</div>
   </div>
 
   <section class="section" id="games">
@@ -382,38 +390,30 @@ document.getElementById("searchForm")
   );
 });
 </script>
+<script>
 const API_URL = "https://madi-search-backend1.onrender.com";
 
-document.getElementById("searchForm")
-.addEventListener("submit", async function(e) {
-  e.preventDefault();
+document.getElementById("searchForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-  const query = document
-    .getElementById("homeSearch")
-    .value.trim();
+  const query = document.getElementById("searchInput").value.trim();
 
   if (!query) return;
 
-  const home = document.getElementById("homeScreen");
-  const browser = document.getElementById("browserScreen");
+  const panel = document.getElementById("searchResults");
   const results = document.getElementById("results");
+  const heading = document.getElementById("searchHeading");
 
-  home.style.display = "none";
-  browser.style.display = "block";
-
-  results.textContent = "Searching the web...";
-
-  document.getElementById("searchHeading")
-    .textContent = "Results for: " + query;
+  panel.style.display = "block";
+  heading.textContent = "Results for: " + query;
+  results.textContent = "Searching...";
 
   try {
     const response = await fetch(
       API_URL + "/search?q=" + encodeURIComponent(query)
     );
 
-    if (!response.ok) {
-      throw new Error("Search request failed");
-    }
+    if (!response.ok) throw new Error("Search failed");
 
     const data = await response.json();
     results.replaceChildren();
@@ -425,33 +425,33 @@ document.getElementById("searchForm")
 
     data.results.forEach(item => {
       const card = document.createElement("div");
-      card.style.padding = "16px 0";
+      card.style.padding = "18px 0";
       card.style.borderBottom = "1px solid #ffffff20";
 
-      const title = document.createElement("a");
-      title.textContent = item.title;
-      title.href = item.url;
-      title.target = "_blank";
-      title.rel = "noopener noreferrer";
-      title.style.color = "#a3a3ff";
-      title.style.fontSize = "18px";
+      const link = document.createElement("a");
+      link.textContent = item.title;
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.style.color = "#a3a3ff";
+      link.style.fontSize = "18px";
 
       const description = document.createElement("p");
       description.textContent = item.description || "";
       description.style.color = "#9295a3";
       description.style.marginTop = "8px";
 
-      card.append(title, description);
+      card.append(link, description);
       results.appendChild(card);
     });
 
   } catch (error) {
     results.textContent =
-      "Search unavailable. Check your backend and try again.";
+      "Search unavailable. Please try again later.";
   }
 });
-
-});
+</script>
 
 </body>
 </html>
+
