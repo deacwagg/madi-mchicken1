@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MADI MCHICKEN</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #090a0d;
+  --panel: #12141a;
+  --panel2: #191c24;
+  --accent: #a3a3ff;
+  --text: #f5f5f7;
+  --muted: #9295a3;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated background */
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 20%, #29234b55, transparent 35%),
+    radial-gradient(circle at 85% 75%, #202e4a55, transparent 35%);
+  animation: glow 10s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: .5; }
+  to { opacity: 1; }
+}
+
+/* Navigation */
+
+nav {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff12;
+  background: #090a0dcc;
+  backdrop-filter: blur(15px);
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  font-size: 19px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 13px;
+}
+
+nav a:hover {
+  color: white;
+}
+
+/* Main */
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 75px 25px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.tag {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(36px, 7vw, 65px);
+  letter-spacing: 5px;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Search */
+
+.search {
+  max-width: 650px;
+  margin: 35px auto 0;
+  display: flex;
+  background: var(--panel);
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  padding: 7px;
+  transition: .3s;
+}
+
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 25px #a3a3ff20;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  padding: 13px;
+  font-size: 14px;
+}
+
+.search button {
+  background: var(--accent);
+  color: #090a0d;
+  border: none;
+  border-radius: 8px;
+  padding: 0 22px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Sections */
+
+.section {
+  margin-top: 55px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-title h2 {
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.section-title span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #ffffff12;
+  border-radius: 13px;
+  padding: 23px 15px;
+  text-align: center;
+  text-decoration: none;
+  color: white;
+  transition: .25s;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: var(--panel2);
+  border-color: #a3a3ff70;
+  transform: translateY(-5px);
+}
+
+.card .icon {
+  font-size: 29px;
+  margin-bottom: 13px;
+}
+
+.card h3 {
+  font-size: 13px;
+}
+
+.card p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #666a78;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:600px) {
+  nav {
+    padding: 0 18px;
+  }
+  nav a {
+    margin-left: 10px;
+    font-size: 11px;
+  }
+  .container {
+    padding-top: 55px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<nav>
+  <div class="logo">MADI <span>MCHICKEN</span></div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#games">Games</a>
+    <a href="#apps">Apps</a>
+  </div>
+</nav>
+
+<div class="container" id="home">
+
+  <div class="hero">
+    <div class="tag">WELCOME TO YOUR DASHBOARD</div>
+
+    <h1>MADI MCHICKEN</h1>
+
+    <p class="subtitle">
+      Your own corner of the internet.
+    </p>
+
+    <form class="search" id="searchForm">
+      <input
+        id="searchInput"
+        placeholder="Search the web..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">SEARCH</button>
+    </form>
+  </div>
+
+  <section class="section" id="games">
+    <div class="section-title">
+      <h2>🎮 Games</h2>
+      <span>GAME COLLECTION</span>
+    </div>
+
+    <div class="grid">
+      <a class="card"
+         href="https://www.chess.com/play"
+         target="_blank" rel="noopener">
+        <div class="icon">♟️</div>
+        <h3>Chess</h3>
+        <p>Play chess online</p>
+      </a>
+
+      <a class="card"
+         href="https://2048game.com/"
+         target="_blank" rel="noopener">
+        <div class="icon">🔢</div>
+        <h3>2048</h3>
+        <p>Number puzzle</p>
+      </a>
+
+      <a class="card"
+         href="https://playsnake.org/"
+         target="_blank" rel="noopener">
+        <div class="icon">🐍</div>
+        <h3>Snake</h3>
+        <p>Classic arcade</p>
+      </a>
+
+      <a class="card"
+         href="https://www.coolmathgames.com/"
+         target="_blank" rel="noopener">
+        <div class="icon">🕹️</div>
+        <h3>Coolmath</h3>
+        <p>Game collection</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="apps">
+    <div class="section-title">
+      <h2>🌐 Apps</h2>
+      <span>QUICK ACCESS</span>
+    </div>
+
+    <div class="grid">
+      <a class="card"
+         href="https://www.google.com/"
+         target="_blank" rel="noopener">
+        <div class="icon">🔍</div>
+        <h3>Google</h3>
+        <p>Search engine</p>
+      </a>
+
+      <a class="card"
+         href="https://www.youtube.com/"
+         target="_blank" rel="noopener">
+        <div class="icon">▶️</div>
+        <h3>YouTube</h3>
+        <p>Watch videos</p>
+      </a>
+
+      <a class="card"
+         href="https://www.wikipedia.org/"
+         target="_blank" rel="noopener">
+        <div class="icon">📚</div>
+        <h3>Wikipedia</h3>
+        <p>Explore knowledge</p>
+      </a>
+
+      <a class="card"
+         href="https://scratch.mit.edu/"
+         target="_blank" rel="noopener">
+        <div class="icon">💻</div>
+        <h3>Scratch</h3>
+        <p>Create projects</p>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  MADI MCHICKEN · MADE FOR THE WEB
+</footer>
+
+<script>
+document.getElementById("searchForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const query = document
+    .getElementById("searchInput")
+    .value.trim();
+
+  if (!query) return;
+
+  window.open(
+    "https://www.google.com/search?q=" +
+    encodeURIComponent(query),
+    "_blank",
+    "noopener"
+  );
+});
+</script>
+
+</body>
+</html>
