@@ -381,7 +381,20 @@ document.getElementById("searchForm")
     "noopener"
   );
 });
-</script>
+</script>document.getElementById("searchForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const query = document
+    .getElementById("homeSearch")
+    .value.trim();
+
+  if (!query) return;
+
+  window.location.href =
+    "https://search.brave.com/search?q=" +
+    encodeURIComponent(query);
+});
 
 </body>
 </html>
